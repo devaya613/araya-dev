@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titén: kohor posyandu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#046A74">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header class="top">
+    <div class="merek"><img src="../assets/img/produk-titen.svg" alt="Titén, deteksi dini stunting" width="1440" height="760"><span id="status" role="status">Menyiapkan mode offline…</span></div>
+    <nav class="menu"><a href="index.html">Satu anak</a><a href="kohor.html" aria-current="page">Kohor posyandu</a></nav>
+    <h1>Anak mana yang perlu diperhatikan</h1>
+<p><strong>Untuk skrining, bukan diagnosis.</strong> Berkas diolah di perangkat ini dan tidak dikirim ke mana pun. Satu baris CSV adalah satu penimbangan.</p></header>
+<div class="aksi"><label class="tbl">Pilih berkas CSV<input type="file" id="berkas" accept=".csv,text/csv"></label>
+<button class="tbl" id="contoh">Muat contoh</button><a class="tbl" href="data-contoh.zip" download>Unduh data contoh (zip)</a></div>
+<p id="info" role="status"></p><button class="tbl" id="unduh" hidden>Unduh daftar (CSV)</button>
+<div class="gulir"><table id="tabel" hidden><thead><tr><th>ID anak</th><th>Peluang</th><th>Kategori</th><th>Keterangan</th></tr></thead><tbody></tbody></table></div>
+<footer class="kaki"><p>Universitas Pasundan · Kontrak 1996/LL4/PG/2026 · Tahun ke-2</p><p><a href="/">Araya</a></p></footer>
+
+</div>
+<script src="core.js"></script><script src="kohor.js"></script><script src="pwa.js"></script></body></html>
