@@ -1,0 +1,119 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../fonts/poppins-400.woff2) format('woff2')}@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-500.woff2) format('woff2')}@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(../fonts/poppins-700.woff2) format('woff2')}
+
+/* satu kolom; lingkaran pemotong huruf sebagai ciri merek */
+:root{--gold:#B58B5E;--deep:#1C3152;--ink:#111E33;--cream:#F3F5F8;--sand:#E2E7EF;--white:#FFFFFF;--font:Poppins,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.7 var(--font)}
+a{color:var(--deep)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+p{margin:0}
+:is(svg,img){display:block;max-width:100%;height:auto}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+a[href^="https://wa.me"]::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:8px;vertical-align:-.2em;background:currentColor;-webkit-mask:url(../img/whatsapp.svg) center/contain no-repeat;mask:url(../img/whatsapp.svg) center/contain no-repeat}
+.unggul{margin-top:20px;background:var(--deep);color:var(--white);border-left:8px solid var(--gold);border-radius:12px;padding:28px}
+.unggul p{margin:10px 0 14px;max-width:62ch}
+.unggul a{color:var(--white);font-weight:500}
+.pp{background:var(--sand);border-left:4px solid var(--gold);border-radius:6px;padding:10px 12px}
+
+
+:root{--deep:#23443A;--ink:#14261F;--cream:#F4F6F1;--sand:#E1E7DC}
+
+
+header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.3rem;color:var(--deep);text-decoration:none}
+.brand :is(svg,img){width:228px;max-width:64vw}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{border-bottom:3px solid var(--gold)}
+.page{min-height:60vh;padding-top:8px}
+
+
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center;padding:32px 0 72px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);color:var(--deep)}
+.hero p{margin-top:16px;max-width:46ch}
+.btn{display:inline-block;margin-top:28px;background:var(--deep);color:var(--white);padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:500}
+.heroLogo :is(svg,img){width:min(360px,100%);margin-inline:auto}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+
+.tiles{list-style:none;padding:0;margin:0 auto 72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tiles a{display:block;height:100%;background:var(--white);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink)}
+.tiles a:hover h3{text-decoration:underline}
+.tiles h3{color:var(--deep);margin-bottom:6px}
+@media (max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
+
+
+#layanan{padding:8px 0 72px}
+.svc{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.svc h3{font-size:1.1rem;color:var(--deep);border-top:3px solid var(--gold);padding-top:14px;margin-bottom:8px}
+@media (max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+
+
+.kartu{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kartu li{display:flex;flex-direction:column;gap:10px;background:var(--white);border-top:4px solid var(--gold);border-radius:12px;padding:22px}
+.kartu h3{font-size:1.15rem;color:var(--deep)}
+.kartu a{margin-top:auto;font-weight:500}
+.damping{margin-top:48px;background:var(--sand);border-radius:16px;padding:28px}
+.damping ul ul{margin:0;padding-left:18px}
+@media (max-width:760px){.kartu{grid-template-columns:minmax(0,1fr)}.damping{padding:20px}}
+
+
+#produk{background:var(--white);padding:72px 0}
+.intro{margin-top:10px;max-width:60ch}
+.list{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:40px}
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center}
+.item h3{font-size:1.5rem;color:var(--deep)}
+.item .sub{font-weight:500;margin:2px 0 10px}
+.item .arti{margin-top:10px;font-size:.9rem;color:var(--deep)}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr);gap:14px}}
+
+
+#buku{padding:72px 0}
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center;margin-top:32px}
+.book img{width:100%;max-width:320px;margin-inline:auto;display:block;border-radius:6px;box-shadow:0 12px 32px rgba(20,38,31,.25)}
+.book h3{font-size:1.35rem;color:var(--deep);margin-bottom:12px}
+.book p+p{margin-top:10px}
+.price{font-size:1.5rem;font-weight:700;color:var(--deep)}
+.price s{font-size:1rem;font-weight:400;margin-left:8px}
+.book .btn{margin-top:18px}
+#kursus{background:var(--white);padding:72px 0}
+#kursus li a{display:inline-block;margin-top:8px;font-weight:500}
+@media (max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
+
+
+#tentang{padding:72px 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.cols h3{font-size:1.1rem;color:var(--deep);border-top:3px solid var(--gold);padding-top:14px;margin-bottom:8px}
+.lead{margin-top:14px;max-width:62ch}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+
+#pendiri{background:var(--white);padding:72px 0}
+.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;margin-top:28px}
+.who h3{font-size:1.4rem;color:var(--deep)}
+.who ul{margin:0;padding-left:20px;display:grid;gap:10px}
+@media (max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+
+
+#kontak{background:var(--deep);color:var(--white);padding:64px 0}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0 0}
+dt{font-weight:700}dd a{color:var(--white)}dd{margin:4px 0 0;overflow-wrap:anywhere}
+footer{padding:24px 0;font-size:.9rem;text-align:center}
+@media (max-width:760px){dl{grid-template-columns:minmax(0,1fr)}}
+
+
+.tiles a,.kartu>li{box-shadow:0 0 0 1px #E1E6ED}
+#produk,#kursus,#pendiri{background:#fff}
+.unggul{background:#EAF4EE;color:var(--ink);border-left-color:#3F7D5E}
+.unggul a{color:var(--deep)}
+.pp{background:#EAF4EE;border-left-color:#3F7D5E}
+#kontak{background:#F6EFE6;color:var(--ink)}
+#kontak dd a{color:var(--deep)}
+a[href^="https://wa.me"]::before{background:#3F7D5E}
