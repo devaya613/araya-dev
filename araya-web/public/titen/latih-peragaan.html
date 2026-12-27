@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest">
+</head><body>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px"><a href="index.html"><img src="../assets/img/produk-titen.svg" alt="Titén" width="150" height="79" style="background:#fff;border-radius:8px"></a><small id="status">Menyiapkan mode offline…</small></div>
+<title>Peragaan Pelatihan LSTM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="latih-peragaan.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.22.0/tf.min.js"></script>
+
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">&larr; Beranda</a>
+    <p class="kick">Universitas Pasundan · Kontrak 1996/LL4/PG/2026 · Peragaan</p>
+    <h1>Melatih model sendiri, untuk melihat caranya</h1>
+    <p class="lede">Halaman ini melatih LSTM dari dataset yang sudah bersih, langsung di
+    peramban, supaya prosesnya kelihatan: pembagian per anak, penimbangan kelas,
+    pencarian ambang, lalu pengukuran pada data yang tidak ikut dilatih.</p>
+  </header>
+
+  <div class="pagar">
+    <h2>Model dari halaman ini tidak dipakai untuk anak sungguhan</h2>
+    <p>Tidak ada tombol untuk mengekspornya, dan dashboard lapangan adalah berkas
+    yang berbeda. Model untuk lapangan hanya dibuat oleh <code>latih_final.py</code>,
+    yang menyimpan ambang dan sidik jarinya sendiri, lalu diperiksa lebih dulu di panel
+    pemeriksa model. Urutan itu — diperiksa dulu, baru dipakai — adalah yang dilaporkan
+    sebagai kontribusi naskah tahun kedua.</p>
+  </div>
+
+  <section class="langkah">
+    <h2><span class="lno">1</span>Dataset</h2>
+    <p class="sub">Berkas CSV bersusunan seperti <code>dataset_v2_a.csv</code>. Data mentah
+    hasil pemeriksaan belum bisa dipakai — deretnya harus disusun lebih dulu dengan
+    <code>siapkan_dataset.py</code> dan <code>dataset_v2.py</code>.</p>
+    <div class="isi">
+      <div class="act">
+        <input type="file" id="berkas" accept=".csv,text/csv">
+        <button class="b2" id="pakai-cuplikan">Pakai cuplikan contoh</button>
+      </div>
+      <div id="galat-data"></div>
+      <dl class="fakta" id="ringkas" hidden>
+        <div class="f"><dt>Jendela</dt><dd id="r-jendela">—</dd></div>
+        <div class="f"><dt>Anak</dt><dd id="r-anak">—</dd></div>
+        <div class="f"><dt>Berlabel stunting</dt><dd id="r-stunting">—</dd></div>
+        <div class="f"><dt>Rentang umur</dt><dd id="r-umur">—</dd></div>
+      </dl>
+      <p class="catat" id="catat-cuplikan" hidden>Cuplikan contoh berisi 600 jendela dari
+      sekitar 290 anak, diambil utuh per anak dari data uji. Pengenal anaknya sudah diganti nomor
+      urut, jadi tidak dapat ditautkan kembali ke rekam iPosyandu. Terlalu kecil untuk
+      melatih model yang baik — cukup untuk melihat prosesnya.</p>
+    </div>
+  </section>
+
+  <section class="langkah">
+    <h2><span class="lno">2</span>Konfigurasi</h2>
+    <p class="sub">Enam hiperparameter yang dicari GA, CSA, dan ACO pada penelitian ini.</p>
+    <div class="isi">
+      <div class="knob">
+        <div><label for="preset">Ambil dari</label>
+          <select id="preset">
+            <option value="ga">Hasil GA</option>
+            <option value="baseline">Bawaan (tanpa optimasi)</option>
+            <option value="aco">Hasil ACO</option>
+            <option value="csa">Hasil CSA</option>
+            <option value="manual">Atur sendiri</option>
+          </select></div>
+        <div><label for="HL">Lapis LSTM</label>
+          <select id="HL"><option>1</option><option>2</option><option>3</option></select></div>
+        <div><label for="NL">Unit per lapis</label>
+          <select id="NL"><option>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select></div>
+        <div><label for="AF">Aktivasi</label>
+          <select id="AF"><option value="tanh">tanh</option><option value="relu">relu</option><option value="sigmoid">sigmoid</option></select></div>
+        <div><label for="DO">Dropout</label>
+          <select id="DO"><option>0.1</option><option>0.2</option><option>0.3</option><option>0.4</option><option>0.5</option></select></div>
+        <div><label for="OP">Optimizer</label>
+          <select id="OP"><option value="adam">adam</option><option value="rmsprop">rmsprop</option><option value="sgd">sgd</option></select></div>
+        <div><label for="LR">Learning rate</label>
+          <select id="LR"><option>0.0001</option><option>0.00025</option><option>0.0005</option><option>0.00075</option><option>0.001</option></select></div>
+        <div><label for="EP">Epoch maksimum</label>
+          <input type="number" id="EP" value="40" min="5" max="120" step="5"></div>
+        <div><label for="BN">Benih acak</label>
+          <input type="number" id="BN" value="42" min="0" max="9999" step="1"></div>
+      </div>
+      <p class="catat" id="peringatan-besar" hidden></p>
+    </div>
+  </section>
+
+  <section class="langkah">
+    <h2><span class="lno">3</span>Pelatihan</h2>
+    <p class="sub">Dibagi menurut anak, bukan menurut baris. Kelas ditimbang, karena yang
+    berlabel stunting hanya sekitar seperlima.</p>
+    <div class="isi">
+      <div class="act">
+        <button class="b1" id="mulai" disabled>Mulai melatih</button>
+        <button class="b2" id="henti" disabled>Hentikan</button>
+      </div>
+      <div class="maju"><i id="bar"></i></div>
+      <p class="status" id="status">Muat dataset dulu.</p>
+      <dl class="fakta" id="bagi" hidden>
+        <div class="f"><dt>Latih</dt><dd id="b-latih">—</dd></div>
+        <div class="f"><dt>Validasi</dt><dd id="b-validasi">—</dd></div>
+        <div class="f"><dt>Uji</dt><dd id="b-uji">—</dd></div>
+        <div class="f"><dt>Bobot kelas</dt><dd id="b-bobot">—</dd></div>
+      </dl>
+      <figure id="fig" hidden>
+        <figcaption>Rugi tiap epoch. Pelatihan berhenti bila rugi validasi tidak membaik
+        selama 8 epoch berturut-turut.</figcaption>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--s1)"></i>Rugi latih</span>
+          <span><i class="sw" style="background:var(--s2)"></i>Rugi validasi</span>
+        </div>
+        <div id="wadah-grafik" style="position:relative"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="langkah" id="langkah-hasil" hidden>
+    <h2><span class="lno">4</span>Hasil</h2>
+    <p class="sub">Ambang dicari pada data validasi. Angka di bawah diukur pada data uji,
+    yang tidak pernah ikut dilatih maupun dipakai memilih ambang.</p>
+    <div class="isi">
+      <dl class="fakta">
+        <div class="f"><dt>Ambang ditemukan</dt><dd id="h-tau">—</dd></div>
+        <div class="f"><dt>F1 data uji</dt><dd id="h-f1">—</dd></div>
+        <div class="f"><dt>AUC-ROC</dt><dd id="h-auc">—</dd></div>
+        <div class="f"><dt>Parameter</dt><dd id="h-par">—</dd></div>
+      </dl>
+      <table>
+        <thead><tr><th>Model</th><th class="num">Parameter</th><th class="num">Ambang τ</th>
+          <th class="num">F1</th><th class="num">AUC-ROC</th></tr></thead>
+        <tbody id="banding"></tbody>
+      </table>
+      <p class="catat">Baris GA, ACO, dan CSA berasal dari pelatihan Python pada dataset
+      penuh dengan benih tetap. Baris paling atas adalah yang baru saja dilatih di
+      peramban ini. Keduanya <b>tidak sebanding langsung</b> bila dataset yang dimuat
+      bukan dataset penuh, atau bila benihnya berbeda.</p>
+      <p class="catat" id="ket-kecil" hidden></p>
+      <table style="margin-top:20px">
+        <thead><tr><th>Pada data uji</th><th class="num">Diprediksi normal</th>
+          <th class="num">Diprediksi stunting</th></tr></thead>
+        <tbody id="matriks"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Hasilnya berbeda tiap kali dijalankan.</b> Pelatihan dimulai dari bobot acak, dan
+    di peramban keacakan itu tidak dapat dikunci seperti di Python. Ini bukan kekurangan
+    halaman — pada penelitian ini pun selisih antar-benih ternyata lebih besar daripada
+    selisih antar-metode optimasi.</p>
+    <p><b>Angkanya tidak akan sama persis dengan Python.</b> TensorFlow.js dan PyTorch
+    berbeda dalam nilai awal bobot dan penempatan dropout antar-lapis. Yang diperagakan
+    di sini adalah prosesnya, bukan pengulangan angka naskah.</p>
+    <p><b>Jumlah parameternya sedikit berbeda dari Python.</b> PyTorch menyimpan dua bias
+    untuk tiap gerbang LSTM, TensorFlow.js hanya satu — selisihnya 64 parameter pada
+    konfigurasi GA (2.881 di sini, 2.945 di Python). Perilaku modelnya setara; yang
+    berbeda hanya cara bias disimpan.</p>
+    <p>Pembagian data dilakukan menurut anak dengan pengacakan sederhana, bukan
+    <code>GroupShuffleSplit</code> milik scikit-learn, sehingga pembagiannya tidak sama
+    dengan yang dipakai naskah. Yang dijamin sama adalah aturannya: satu anak tidak
+    pernah berada di dua bagian sekaligus.</p>
+  </footer>
+</div>
+
+<script src="latih-peragaan-1.js"></script>
+<script src="latih-peragaan-2.js"></script>
+<script src="latih-peragaan-3.js"></script>
+
+<footer style="text-align:center;font-size:11px;opacity:.7;padding:16px">Universitas Pasundan · Kontrak 1996/LL4/PG/2026 · Tahun ke-2 · <a href="/">Araya</a></footer>
+<script src="pwa.js"></script>
+</body></html>

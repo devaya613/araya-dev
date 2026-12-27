@@ -1,152 +1,123 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prediksi Stunting Posyandu</title>
+<title>Dashboard Stunting LSTM — Beranda</title>
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#046A74">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px"><a href="index.html"><img src="../assets/img/produk-titen.svg" alt="Titén" width="150" height="79" style="background:#fff;border-radius:8px"></a><small id="status">Menyiapkan mode offline…</small></div>
 
 <div class="wrap">
   <header class="top">
-    <div class="merek"><img src="../assets/img/produk-titen.svg" alt="Titén, deteksi dini stunting" width="1440" height="760"><span id="status" role="status">Menyiapkan mode offline…</span></div>
-    <nav class="menu"><a href="index.html" aria-current="page">Satu anak</a><a href="kohor.html">Kohor posyandu</a></nav>
-    <h1>Prediksi risiko stunting dari tiga kunjungan</h1>
-<p><strong>Demo riset untuk skrining, bukan diagnosis.</strong> Perhitungan berjalan di perangkat Anda; isian tidak dikirim ke server.</p>
-    <p class="lede">Masukkan tiga penimbangan berjarak tiga bulan. Model memperkirakan
-    peluang anak berstatus stunting pada kunjungan berikutnya, tiga bulan sesudah
-    penimbangan ketiga. Seluruh perhitungan berjalan di perangkat ini — tidak ada data yang dikirim ke mana pun.</p>
+    <p class="kick">Beranda dashboard</p>
+    <h1>Dashboard prediksi risiko stunting</h1>
+    <p class="lede">Titik masuk ke seluruh panel. Keempat panel sudah selesai dan berjalan
+    sepenuhnya di peramban ini &mdash; tanpa internet, tanpa data anak yang meninggalkan
+    perangkat. Pilih panel sesuai keperluan.</p>
+    <div class="bar">
+      <span class="chip">Panel selesai <b class="num">4</b> / 4</span>
+      <span class="chip">Model peramban <b>GA-LSTM</b> &middot; <b class="num">2.945</b> parameter</span>
+      <span class="chip">Sumber <b>prediksi.csv</b> &middot; 25 Sep 2026</span>
+    </div>
   </header>
 
-  <div class="grid">
-    <div>
-      <div class="card">
-        <h2>Tiga penimbangan</h2>
-        <p class="sub">Penimbangan pada umur s, s+3, dan s+6 bulan (s = 0, 3, …, 15), masing-masing
-        toleransi ±1 bulan dari bulan jadwal; prediksi untuk umur s+9 bulan, paling lambat 24 bulan.
-        Di luar jadwal itu model menolak, tidak menebak.</p>
-        <div class="row2" style="margin-bottom:14px">
-          <div><label for="sex">Jenis kelamin</label>
-            <select id="sex"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
-        </div>
-        <div class="visits">
-      <div class="visit">
-        <span class="vno">1</span>
-        <div><label for="u1">Umur (bulan)</label>
-          <input type="number" id="u1" step="0.1" min="0" max="24" inputmode="decimal"></div>
-        <div><label for="t1">Tinggi (cm)</label>
-          <input type="number" id="t1" step="0.1" min="30" max="110" inputmode="decimal"></div>
-        <div><label for="b1">Berat (kg)</label>
-          <input type="number" id="b1" step="0.1" min="1" max="30" inputmode="decimal"></div>
-        <div class="zs" id="z1">HAZ <b>&mdash;</b> · WAZ <b>&mdash;</b></div>
-      </div>
-      <div class="visit">
-        <span class="vno">2</span>
-        <div><label for="u2">Umur (bulan)</label>
-          <input type="number" id="u2" step="0.1" min="0" max="24" inputmode="decimal"></div>
-        <div><label for="t2">Tinggi (cm)</label>
-          <input type="number" id="t2" step="0.1" min="30" max="110" inputmode="decimal"></div>
-        <div><label for="b2">Berat (kg)</label>
-          <input type="number" id="b2" step="0.1" min="1" max="30" inputmode="decimal"></div>
-        <div class="zs" id="z2">HAZ <b>&mdash;</b> · WAZ <b>&mdash;</b></div>
-      </div>
-      <div class="visit">
-        <span class="vno">3</span>
-        <div><label for="u3">Umur (bulan)</label>
-          <input type="number" id="u3" step="0.1" min="0" max="24" inputmode="decimal"></div>
-        <div><label for="t3">Tinggi (cm)</label>
-          <input type="number" id="t3" step="0.1" min="30" max="110" inputmode="decimal"></div>
-        <div><label for="b3">Berat (kg)</label>
-          <input type="number" id="b3" step="0.1" min="1" max="30" inputmode="decimal"></div>
-        <div class="zs" id="z3">HAZ <b>&mdash;</b> · WAZ <b>&mdash;</b></div>
-      </div>
-        </div>
+  <div class="notice">
+    <b>Cara pakai berkas ini.</b> Dibuka lewat <code>file:///</code> dari cakram &mdash;
+    tautan di bawah menuju berkas  yang sama di
+    folder ini. Bila halaman ini diterbitkan daring, tautannya otomatis menuju versi tanpa
+    -mandiri.
+  </div>
 
-        <details>
-          <summary>Atribut gizi dan imunisasi &mdash; boleh dikosongkan</summary>
-          <p class="sub" style="margin-top:10px">Yang dikosongkan diisi dengan nilai tengah data
-          latih. Centang hanya yang <b>sudah terjadi</b> pada saat penimbangan ketiga.</p>
-          <div class="row2">
-            <div><label for="bl">Berat lahir (kg)</label>
-              <input type="number" id="bl" step="0.01" min="1" max="6" inputmode="decimal"></div>
-            <div><label for="ak">Anak ke-</label>
-              <input type="number" id="ak" step="1" min="1" max="15" inputmode="numeric"></div>
-            <div><label for="asib">ASI eksklusif (bulan)</label>
-              <input type="number" id="asib" step="1" min="0" max="6" inputmode="numeric"></div>
-          </div>
-          <div class="checks" style="margin-top:12px"><label class="chk"><input type="checkbox" id="c_imd"><span>IMD (inisiasi menyusu dini)</span></label><label class="chk"><input type="checkbox" id="c_asi"><span>ASI eksklusif tercatat</span></label><label class="chk"><input type="checkbox" id="c_vit_a_agustus"><span>Vitamin A Agustus</span></label><label class="chk"><input type="checkbox" id="c_vit_a_februari"><span>Vitamin A Februari</span></label></div>
-          <div class="checks" style="margin-top:10px"><label class="chk"><input type="checkbox" id="c_bcg"><span>BCG</span></label><label class="chk"><input type="checkbox" id="c_hepatitis_b0"><span>Hepatitis B0</span></label><label class="chk"><input type="checkbox" id="c_dpthb1"><span>DPT-HB 1</span></label><label class="chk"><input type="checkbox" id="c_dpthb2"><span>DPT-HB 2</span></label><label class="chk"><input type="checkbox" id="c_dpthb3"><span>DPT-HB 3</span></label><label class="chk"><input type="checkbox" id="c_campak_mr"><span>Campak / MR</span></label><label class="chk"><input type="checkbox" id="c_polio1"><span>Polio 1</span></label><label class="chk"><input type="checkbox" id="c_polio2"><span>Polio 2</span></label><label class="chk"><input type="checkbox" id="c_polio3"><span>Polio 3</span></label><label class="chk"><input type="checkbox" id="c_polio4"><span>Polio 4</span></label><label class="chk"><input type="checkbox" id="c_ipv"><span>IPV</span></label></div>
-        </details>
+  <h2 class="sect">Panel</h2>
+  <p class="sectsub">Diurutkan menurut alur kerja: prediksi dipakai kader, pemeriksa model dan
+  peragaan dipakai peneliti/tenaga gizi.</p>
 
-        <div class="act">
-          <button class="b1" id="hitung">Hitung prediksi</button>
-          <button class="b2" id="contoh">Isi dengan data contoh</button>
-          <button class="b2" id="kosong">Kosongkan</button>
-        </div>
+  <div class="tiles">
+    <a class="tile" href="kohor.html">
+      <div class="tilehead">
+        <span class="tileno">Panel 1</span>
+        <span class="badge selesai">Selesai</span>
       </div>
+      <h3>Kohor posyandu</h3>
+      <p class="tileaudience">untuk tenaga gizi Puskesmas</p>
+      <p>Muat penimbangan satu posyandu: seluruh anak diprediksi risikonya tiga bulan ke depan,
+      diurutkan dari yang paling berisiko, lalu disusun menjadi daftar rujukan/pantau.
+      Prediksi untuk satu anak tetap tersedia dari halaman ini.</p>
+      <div class="tilefoot"><span>kohor.html</span><span class="arr">&rarr;</span></div>
+    </a>
+
+    <a class="tile" href="pemeriksa-model.html">
+      <div class="tilehead">
+        <span class="tileno">Panel 2</span>
+        <span class="badge selesai">Selesai</span>
+      </div>
+      <h3>Pemeriksa model</h3>
+      <p class="tileaudience">untuk peneliti &middot; tenaga gizi</p>
+      <p>Membenarkan angka sebelum dipakai: kalibrasi, sebaran ambang keputusan, confusion
+      matrix, dan perbandingan GA/CSA/ACO &mdash; bukan hanya lewat akurasi.</p>
+      <div class="tilefoot"><span>pemeriksa-model.html</span><span class="arr">&rarr;</span></div>
+    </a>
+
+    <a class="tile" href="peta-pencarian.html">
+      <div class="tilehead">
+        <span class="tileno">Panel 3</span>
+        <span class="badge selesai">Selesai</span>
+      </div>
+      <h3>Peta pencarian</h3>
+      <p class="tileaudience">untuk peneliti</p>
+      <p>3.375 konfigurasi hiperparameter dari pencarian menyeluruh: bentuk ruang pencarian,
+      seberapa dekat GA/CSA/ACO mencapai optimum sebenarnya, dan berapa ongkos komputasinya
+      dibanding pencarian menyeluruh.</p>
+      <div class="tilefoot"><span>peta-pencarian.html</span><span class="arr">&rarr;</span></div>
+    </a>
+
+    <a class="tile" href="latih-peragaan.html">
+      <div class="tilehead">
+        <span class="tileno">Panel 4</span>
+        <span class="badge selesai">Selesai</span>
+      </div>
+      <h3>Peragaan pelatihan</h3>
+      <p class="tileaudience">untuk pengajaran &middot; demonstrasi</p>
+      <p>Melatih ulang LSTM langsung di peramban dengan TensorFlow.js atas dataset bersih
+      pilihan sendiri. Berkas terpisah dengan sengaja &mdash; modelnya tidak punya jalan ke
+      panel prediksi.</p>
+      <div class="tilefoot"><span>latih-peragaan.html</span><span class="arr">&rarr;</span></div>
+    </a>
+  </div>
+
+  <h2 class="sect">Alur kerja</h2>
+  <p class="sectsub">Dua aturan yang mengikat seluruh panel, tidak boleh dilanggar.</p>
+  <div class="rules">
+    <div class="rule">
+      <h4>Satu checkpoint</h4>
+      <p>Seluruh panel dan API nanti membaca bobot dari <b>satu kali pelatihan yang sama</b>
+      &mdash; dijamin oleh sidik (SHA-256) yang tertanam di tiap panel. Bila sidik berbeda,
+      panel-panel itu tidak lagi mewakili model yang sama.</p>
     </div>
-
-    <div>
-      <div class="card res" id="kartu">
-        <div id="tag-contoh" hidden><span class="contoh-tag">Data contoh rekaan</span></div>
-        <h2>Hasil</h2>
-        <p class="sub" id="sub">Belum ada perhitungan.</p>
-
-        <div id="hasil" hidden>
-          <div class="gauge"><span class="gnum" id="p">&mdash;</span><span class="gpct">%</span></div>
-          <span class="kat" id="kat">&mdash;</span>
-
-          <div class="skala">
-            <div class="track">
-              <i style="background:var(--ok-soft);   flex:0.4011"></i>
-              <i style="background:var(--sedang-soft);flex:0.4011"></i>
-              <i style="background:var(--tinggi-soft);flex:0.0989"></i>
-              <i style="background:var(--bahaya-soft);flex:0.0989"></i>
-            </div>
-            <div class="tau" style="left:80.22%"></div>
-            <div class="pin" id="pin" style="left:0%"></div>
-          </div>
-          <div class="skalalbl"><span>0</span><span>1</span></div>
-
-          <dl class="fakta">
-            <dt>Keputusan</dt><dd id="kep">&mdash;</dd>
-            <dt>Ambang τ</dt><dd class="num">0.802165</dd>
-            <dt>Umur saat prediksi</dt><dd id="uprd" class="num">&mdash;</dd>
-            <dt>Jendela</dt><dd id="jendela" class="num">&mdash;</dd>
-          </dl>
-          <p class="catat" id="banding" hidden></p>
-        </div>
-
-        <div id="tolak" hidden></div>
-
-        <p class="catat">Ambang <b>bukan 0,5</b> melainkan 0,8022,
-        dicari pada data validasi. Memakai 0,5 akan menandai jauh lebih banyak anak
-        daripada yang dimaksudkan model.</p>
-      </div>
+    <div class="rule">
+      <h4>A mendahului B</h4>
+      <p>Ambang keputusan (&tau;) yang dipakai Panel 1 ditetapkan dari analisis di Panel 2,
+      bukan ditebak. Panel 1 tidak diturunkan ke lapangan sebelum Panel 2 menunjukkan
+      modelnya layak.</p>
     </div>
   </div>
 
   <footer class="foot">
-    <p><b>Keluarannya perkiraan risiko, bukan diagnosis.</b> Keputusan rujukan tetap
-    pada tenaga kesehatan. Model dilatih atas 3,258 jendela dari 1,715 anak data
-    iPosyandu, didominasi Jawa Barat — hasilnya tidak dapat digeneralisasi ke seluruh Indonesia.</p>
-    <p>Model <code class="k">model_ga.json</code>, versi 2026.09.25, sidik
-    <code class="k">sha256:0649994ff2611cd704f3d59b4908a67a2b1f3e6c780d05ac0a34a1f9e1bf6d0a</code>. Keluaran halaman ini sudah diuji setara dengan
-    keluaran PyTorch pada 1.000 jendela: selisih maksimum 1,0 &times; 10⁻⁶, tidak ada satu pun
-    keputusan yang berbeda.</p>
-    <p>HAZ dan WAZ dihitung dengan tabel LMS Standar Pertumbuhan Anak WHO 2006,
-    <code class="k">Z = ((X/M)^L − 1) / (L·S)</code>, L/M/S diinterpolasi linier antar-bulan.</p>
+    <p><b>Bukan diagnosis.</b> Seluruh panel prediksi memberi perkiraan risiko, bukan
+    keputusan medis. Keputusan rujukan tetap pada tenaga kesehatan.</p>
+    <p>Model dilatih atas 3.258 jendela dari 1.715 anak data iPosyandu, didominasi Jawa
+    Barat. Sidik model &mdash; GA <code class="k">sha256:0649994f&hellip;</code>,
+    CSA <code class="k">sha256:dbfc3a9b&hellip;</code>,
+    ACO <code class="k">sha256:a98d5680&hellip;</code>.</p>
+    <p>Keempat panel sudah selesai. Berikutnya: layanan REST untuk integrasi iPosyandu.
+    Rincian di <code class="k">claude/serah-terima-27sep.md</code>, proyek "UNPAS - Penelitian".</p>
   </footer>
 </div>
 
-
-<script src="core.js"></script>
-<script src="app.js"></script>
-<footer class="kaki"><p>Universitas Pasundan · Kontrak 1996/LL4/PG/2026 · Tahun ke-2</p><p><a href="/">Araya</a></p></footer>
+<footer style="text-align:center;font-size:11px;opacity:.7;padding:16px">Universitas Pasundan · Kontrak 1996/LL4/PG/2026 · Tahun ke-2 · <a href="/">Araya</a></footer>
 <script src="pwa.js"></script>
 </body>
 </html>

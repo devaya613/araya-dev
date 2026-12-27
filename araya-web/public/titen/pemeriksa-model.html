@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pemeriksa Model — Stunting LSTM</title>
+<link rel="stylesheet" href="pemeriksa-model.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px"><a href="index.html"><img src="../assets/img/produk-titen.svg" alt="Titén" width="150" height="79" style="background:#fff;border-radius:8px"></a><small id="status">Menyiapkan mode offline…</small></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">&larr; Beranda</a>
+    <p class="kick">Panel 2 &mdash; Pemeriksa Model</p>
+    <h1>Kalibrasi, ambang, dan perbandingan tiga model</h1>
+    <p class="lede">Sebelum model dipakai di posyandu, panel ini membenarkan angkanya: seberapa
+    dapat dipercaya peluang yang diramalkan, mengapa ambang keputusan bukan 0,5, dan bagaimana
+    GA, CSA, dan ACO dibandingkan &mdash; bukan hanya lewat akurasi. Seluruh angka dihitung di
+    perangkat ini langsung dari <code class="k">prediksi.csv</code>.</p>
+    <div class="bar">
+      <span class="chip">Baris <b class="num">3.000</b></span>
+      <span class="chip">Model <b class="num">3</b></span>
+      <span class="chip">Validasi <b class="num">509</b> &middot; Uji <b class="num">491</b></span>
+      <span class="chip">Dipilih untuk peramban <b>GA-LSTM</b></span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <b>Aturan partisi.</b> Ambang &tau; dan sebaran F1 dicari pada data <b>validasi</b> (boleh
+    dipakai memilih). Confusion matrix, kalibrasi, Brier, ECE, dan tabel perbandingan dilaporkan
+    dari data <b>uji</b> (hanya boleh dilaporkan) &mdash; tidak pernah dipakai menetapkan ambang.
+  </div>
+
+  <div class="card">
+    <h2>Perbandingan tiga model &mdash; data uji</h2>
+    <p class="sub">Akurasi setara tidak berarti kelayakan pakai setara: lihat kolom parameter.</p>
+    <div class="scroll">
+    <table id="tbl-banding">
+      <thead><tr>
+        <th>Model</th><th>Parameter</th><th>&tau;</th><th>F1</th><th>Sensitivitas</th>
+        <th>Presisi</th><th>AUC-ROC</th><th>AUC-PR</th><th>MCC</th><th>Brier</th><th>ECE</th>
+      </tr></thead>
+      <tbody id="tbl-banding-body"></tbody>
+    </table>
+    </div>
+    <p class="verif" id="verif-note" hidden></p>
+  </div>
+
+  <div class="card">
+    <h2>Model yang ditampilkan di bawah</h2>
+    <p class="sub">Ketiga panel berikut mengikuti model yang dipilih di sini.</p>
+    <div class="pills" role="group" aria-label="Pilih model">
+      <button class="pill" data-m="ga" aria-pressed="true"><i></i>GA-LSTM</button>
+      <button class="pill" data-m="csa" aria-pressed="false"><i></i>CSA-LSTM</button>
+      <button class="pill" data-m="aco" aria-pressed="false"><i></i>ACO-LSTM</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Sebaran ambang &mdash; F1 pada tiap calon &tau; (data validasi)</h2>
+    <p class="sub">Menunjukkan mengapa &tau; dipilih di titik ini, bukan ditebak 0,5. Titik
+    menandai &tau; yang tersimpan di paket model.</p>
+    <div class="chartwrap">
+      <svg class="chart" id="svg-sweep" viewBox="0 0 640 230" role="img" aria-label="Grafik F1 terhadap ambang"></svg>
+      <div>
+        <div class="readout" id="sweep-readout"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Kalibrasi &mdash; peluang ramalan vs kenyataan (data uji)</h2>
+    <p class="sub">Sepuluh kelompok peluang. Titik di atas garis putus-putus berarti model
+    meremehkan risiko pada kelompok itu; di bawah berarti melebihkan. Ukuran titik &mdash;
+    jumlah jendela pada kelompok.</p>
+    <div class="chartwrap">
+      <svg class="chart" id="svg-cal" viewBox="0 0 320 320" role="img" aria-label="Diagram reliabilitas kalibrasi"></svg>
+      <div>
+        <div class="readout" id="cal-readout"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Confusion matrix pada &tau; &mdash; data uji</h2>
+    <p class="sub">Keputusan model pada ambang operasinya sendiri, dilaporkan dari 491 jendela
+    yang tidak pernah dipakai memilih &tau;.</p>
+    <div class="cmgrid">
+      <div class="cm" id="cm-grid" aria-label="Confusion matrix"></div>
+      <div class="cmside" id="cm-side"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><b>Bukan diagnosis.</b> Angka pada panel ini memvalidasi model sebelum uji lapangan,
+    sesuai urutan &ldquo;A mendahului B&rdquo;: ambang yang dipakai Panel 1 (prediksi posyandu)
+    ditetapkan di sini, bukan ditebak.</p>
+    <p>Sumber <code class="k">prediksi.csv</code>, dari <code class="k">latih_final.py</code>,
+    25 September 2026. Sidik model &mdash;
+    GA <code class="k">sha256:0649994f&hellip;</code>,
+    CSA <code class="k">sha256:dbfc3a9b&hellip;</code>,
+    ACO <code class="k">sha256:a98d5680&hellip;</code>.</p>
+    <p>Berikutnya: Panel 3 (peta pencarian, dari <code class="k">peta_ruang.csv</code>), lalu
+    layanan REST untuk integrasi iPosyandu.</p>
+  </footer>
+</div>
+
+<script src="pemeriksa-model-1.js"></script>
+
+<footer style="text-align:center;font-size:11px;opacity:.7;padding:16px">Universitas Pasundan · Kontrak 1996/LL4/PG/2026 · Tahun ke-2 · <a href="/">Araya</a></footer>
+<script src="pwa.js"></script>
+</body>
+</html>
