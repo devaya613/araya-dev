@@ -1,6 +1,6 @@
 // Ubah VERSI setiap kali ada file Titén yang diperbarui.
-var VERSI = 'titen-6b310824';
-var FILE = ["index.css", "./", "prediksi.css", "prediksi-1.js", "prediksi-2.js", "prediksi-3.js", "prediksi.html", "kohor.css", "kohor-1.js", "kohor-2.js", "kohor-3.js", "kohor-4.js", "kohor.html", "pemeriksa-model.css", "pemeriksa-model-1.js", "pemeriksa-model.html", "peta-pencarian.css", "peta-pencarian-1.js", "peta-pencarian.html", "latih-peragaan.css", "latih-peragaan-1.js", "latih-peragaan-2.js", "latih-peragaan-3.js", "latih-peragaan.html", "pwa.js", "data-contoh.zip", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../assets/img/produk-titen.svg"];
+var VERSI = 'titen-2027a';
+var FILE = ["index.css", "./", "prediksi.css", "prediksi-1.js", "prediksi-2.js", "prediksi-3.js", "prediksi.html", "kohor.css", "kohor-1.js", "kohor-2.js", "kohor-3.js", "kohor-4.js", "kohor.html", "pemeriksa-model.css", "pemeriksa-model-1.js", "pemeriksa-model.html", "peta-pencarian.css", "peta-pencarian-1.js", "peta-pencarian.html", "pwa.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../assets/img/produk-titen.svg"];
 var LUAR = ["https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap", "https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.22.0/tf.min.js"];
 function kunci(u) { var x = new URL(u, location); if (x.origin !== location.origin) return x.href; return x.pathname.replace(/index(\.html)?$/, '').replace(/\.html$/, ''); }
 function simpan(c, f) {

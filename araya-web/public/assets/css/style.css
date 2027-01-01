@@ -117,3 +117,105 @@ footer{padding:24px 0;font-size:.9rem;text-align:center}
 #kontak{background:#F6EFE6;color:var(--ink)}
 #kontak dd a{color:var(--deep)}
 a[href^="https://wa.me"]::before{background:#3F7D5E}
+
+/* Penghalusan UI: hapus blok ini untuk kembali ke tampilan sebelumnya */
+body{background:radial-gradient(60rem 40rem at 90% -5%,rgba(182,139,94,.14),transparent 60%),radial-gradient(50rem 36rem at -10% 30%,rgba(35,68,58,.09),transparent 60%),var(--cream);-webkit-font-smoothing:antialiased}
+.hero h1{letter-spacing:-.02em}
+.tiles a,.kartu>li{border-radius:28px 8px 28px 8px;box-shadow:0 10px 30px -18px rgba(20,38,31,.28);transition:transform .25s ease,box-shadow .25s ease}
+.tiles a:hover,.kartu>li:hover{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(20,38,31,.35)}
+.tiles a:hover h3{text-decoration:none}
+.unggul,.damping{border-radius:36px 10px 36px 10px}
+.item :is(svg,img){border-radius:28px;box-shadow:0 14px 30px -20px rgba(20,38,31,.45);transition:transform .35s ease}
+.item:hover :is(svg,img){transform:scale(1.015)}
+.btn{box-shadow:0 10px 20px -10px rgba(35,68,58,.6);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 26px -12px rgba(35,68,58,.65)}
+nav a{text-decoration:none;border-bottom:3px solid transparent;transition:border-color .2s ease}
+nav a:hover{text-decoration:none;border-bottom-color:var(--sand)}
+.page{animation:muncul .45s ease both}
+.heroLogo{animation:muncul .8s ease .1s both}
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}}
+
+/* Halaman Layanan */
+#layanan h2{font-size:1.6rem}
+.kartu.utama{grid-template-columns:repeat(2,minmax(0,1fr))}
+#layanan .kartu>li{position:relative;border-top:0;gap:8px}
+#layanan .kartu h3{display:flex;align-items:center;gap:14px;font-size:1.1rem}
+#layanan .ik{flex:none;width:44px;height:44px;padding:10px;border-radius:16px 4px 16px 4px;background:var(--deep);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kon{text-decoration:none}
+a.kon[href^="https://wa.me"]::before{display:none}
+.kon::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.kon:focus-visible{outline:0}
+#layanan li:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.alur{list-style:none;padding:0;counter-reset:l;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.alur li{counter-increment:l}
+.alur li::before{content:counter(l);display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700}
+.damping.bnsp{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:#F6EFE6}
+.bnsp>div{flex:1 1 360px}.bnsp .btn{margin:0}
+@media (max-width:760px){.kartu.utama,.alur{grid-template-columns:minmax(0,1fr)}}
+
+/* Halaman Produk */
+.tag{display:inline-block;margin-bottom:8px;padding:2px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.8rem;font-weight:700}
+#produk{background:transparent}
+#produk .item{background:var(--sand);padding:18px;border-radius:44px 12px 44px 12px}
+#produk .item :is(img,svg){border-radius:32px 8px 32px 8px;box-shadow:none}
+@media (max-width:760px){#produk .item{padding:14px 14px 20px}}
+/* Samakan dengan halaman Layanan */
+#produk{padding:8px 0 72px}
+#produk h2{font-size:1.6rem}
+#produk .list{gap:20px;margin-top:28px}
+#produk .item{background:var(--white);border-radius:28px 8px 28px 8px;box-shadow:0 10px 30px -18px rgba(20,38,31,.28)}
+#produk .item:first-child{background:var(--sand)}
+#produk .item :is(img,svg){border-radius:20px 6px 20px 6px}
+
+/* Halaman Buku */
+#buku{padding:8px 0 72px}
+#buku h2{font-size:1.6rem}
+#buku .book{margin-top:28px;background:var(--white);padding:18px;gap:32px;border-radius:28px 8px 28px 8px;box-shadow:0 10px 30px -18px rgba(20,38,31,.28)}
+#buku .book>img{max-width:none;height:100%;object-fit:contain;box-shadow:none;background:var(--sand);padding:28px;border-radius:20px 6px 20px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
+.chips li{padding:3px 14px;border-radius:999px;background:var(--sand);font-size:.85rem;font-weight:500}
+.isbn{font-size:.85rem}
+#buku .price{margin-top:18px}
+
+/* Halaman Pelatihan */
+#kursus{background:transparent;padding:8px 0 72px}
+#kursus h2{font-size:1.6rem}
+#kursus .svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+#kursus .svc li{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--white);padding:22px;border-radius:28px 8px 28px 8px;box-shadow:0 10px 30px -18px rgba(20,38,31,.28);transition:transform .25s ease}
+#kursus .svc li:hover{transform:translateY(-4px)}
+#kursus .svc li p{margin:0}
+#kursus .svc h3{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:0 0 4px;font-size:1.1rem}
+#kursus .ik{flex:none;width:44px;height:44px;padding:10px;border-radius:16px 4px 16px 4px;background:var(--deep);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kursus li a.kon{margin-top:auto;padding-top:8px;text-decoration:none}
+#kursus a.kon[href^="https://wa.me"]::before{display:none}
+#kursus li a.kon{display:block}
+#kursus .svc li{isolation:isolate}
+#kursus li:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.tanpa{margin-top:40px;padding:28px;background:var(--sand);border-radius:36px 10px 36px 10px}
+.tanpa>h3{font-size:1.6rem;color:var(--ink)}
+@media (max-width:760px){#kursus .svc{grid-template-columns:minmax(0,1fr)}.tanpa{padding:18px}}
+#kursus .sert+p.intro{margin-top:24px;font-size:.9rem}
+
+/* Halaman Tentang */
+#tentang{padding:8px 0 72px}
+#tentang h2{font-size:1.6rem}
+#tentang .lead{max-width:none;margin-top:28px;padding:32px;background:var(--sand);border-radius:36px 10px 36px 10px;font-size:1.25rem;line-height:1.7;color:var(--ink)}
+#tentang .cols{gap:20px;margin-top:20px}
+#tentang .cols>div{background:var(--white);padding:22px;border-radius:28px 8px 28px 8px;box-shadow:0 10px 30px -18px rgba(20,38,31,.28)}
+#tentang .cols h3{display:flex;align-items:center;gap:14px;border:0;padding:0;margin-bottom:12px}
+#tentang .ik{flex:none;width:44px;height:44px;padding:10px;border-radius:16px 4px 16px 4px;background:var(--deep);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body{min-height:100vh;background-repeat:no-repeat}
+
+/* Halaman Kontak */
+#kontak{background:transparent;padding:8px 0 72px}
+#kontak h2{font-size:1.6rem}
+#kontak dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+#kontak dl>div{position:relative;margin:0;padding:22px;background:var(--white);border-radius:28px 8px 28px 8px;box-shadow:0 10px 30px -18px rgba(20,38,31,.28)}
+#kontak dt{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--deep)}
+#kontak dd{margin:12px 0 0;overflow-wrap:anywhere}
+#kontak dd a{text-decoration:none}
+#kontak a.wa::before,#kontak dd a[href^="https://wa.me"]::before{display:none}
+#kontak dd a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+#kontak dl>div:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+#kontak .ik{flex:none;width:44px;height:44px;padding:10px;border-radius:16px 4px 16px 4px;background:var(--deep);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){#kontak dl{grid-template-columns:minmax(0,1fr)}}
